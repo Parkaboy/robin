@@ -12,6 +12,7 @@ public partial class AboutWindow : Window
     public AboutWindow()
     {
         InitializeComponent();
+        Icon = RobinAppIcon.Create();
         Title = UiText.Get("AboutRobinReader");
         aboutTitle.Text = UiText.Get("RobinReader");
         var version = typeof(AboutWindow).Assembly.GetName().Version

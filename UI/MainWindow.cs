@@ -21,6 +21,7 @@ public partial class MainWindow : Window
         this.syncService = syncService;
 
         InitializeComponent();
+        Icon = RobinAppIcon.Create();
 
         ApplyLocalization();
         ApplyPalette();
@@ -203,7 +204,7 @@ public partial class MainWindow : Window
         articleContent.Foreground = Brush(dark ? "#E4E8EE" : "#292929");
         status.Foreground = Brush(dark ? "#C2CAD4" : "#505B68");
         loadingSplash.Background = Brush(dark ? "#12161C" : "#F3F5F8");
-        splashBrand.Foreground = Brush(dark ? "#F4F6F9" : "#17202A");
+        splashTitle.Foreground = Brush(dark ? "#F4F6F9" : "#17202A");
         loadingMessage.Foreground = Brush(dark ? "#C2CAD4" : "#536170");
         feedPaneSplitter.Background = Brush(dark ? "#505B68" : "#B9C2CD");
         articlesPaneSplitter.Background = Brush(dark ? "#505B68" : "#B9C2CD");

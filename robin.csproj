@@ -4,12 +4,18 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Robin</RootNamespace>
+    <ApplicationIcon>Assets\robin.ico</ApplicationIcon>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Remove="Tests/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\robin.png" />
+    <AvaloniaResource Include="Assets\robin.ico" />
   </ItemGroup>
 
   <ItemGroup>
