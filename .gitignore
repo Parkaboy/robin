@@ -2,6 +2,8 @@
 bin/
 obj/
 build-validation/
+publish/
+installer/Output/
 
 # Runtime data and logs
 *.db

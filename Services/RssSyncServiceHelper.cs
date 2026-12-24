@@ -7,6 +7,25 @@ using System.Xml.Linq;
 
 public class RssSyncServiceHelper
 {
+    public static async Task<(SyndicationFeed Feed, int RemovedDateCount)> ParseFeedAsync(
+        Stream stream,
+        CancellationToken cancellationToken = default)
+    {
+        using var xmlReader = XmlReader.Create(stream, new XmlReaderSettings
+        {
+            Async = true,
+            IgnoreWhitespace = true,
+            DtdProcessing = DtdProcessing.Ignore
+        });
+
+        var document = await XDocument.LoadAsync(xmlReader, LoadOptions.None, cancellationToken);
+        var removedDateCount = RemoveInvalidDateElements(document);
+
+        using var feedReader = document.CreateReader();
+        var feed = SyndicationFeed.Load(feedReader);
+        return (feed, removedDateCount);
+    }
+
     public static int RemoveInvalidDateElements(XDocument document)
     {
         var dateElementNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)

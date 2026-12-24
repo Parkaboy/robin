@@ -1,9 +1,35 @@
 using System.ServiceModel.Syndication;
+using System.Text;
 using System.Xml.Linq;
 using Xunit;
 
 public sealed class RssSyncServiceHelperTests
 {
+    [Fact]
+    public async Task ParseFeedAsyncParsesFormattedRssAndRemovesInvalidDates()
+    {
+        const string xml = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <rss version="2.0">
+              <channel>
+                <title>Sample feed</title>
+                <item>
+                  <title>Sample article</title>
+                  <description>Article summary</description>
+                  <pubDate>not a date</pubDate>
+                </item>
+              </channel>
+            </rss>
+            """;
+        await using var stream = new MemoryStream(Encoding.UTF8.GetBytes(xml));
+
+        var (feed, removedDateCount) = await RssSyncServiceHelper.ParseFeedAsync(stream);
+
+        Assert.Equal("Sample feed", feed.Title?.Text);
+        Assert.Equal("Sample article", Assert.Single(feed.Items).Title?.Text);
+        Assert.Equal(1, removedDateCount);
+    }
+
     [Fact]
     public void RemoveInvalidDateElementsRemovesOnlyUnparseableDateFields()
     {

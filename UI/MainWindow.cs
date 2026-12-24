@@ -1,4 +1,3 @@
-using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Data.Converters;
@@ -22,6 +21,7 @@ public partial class MainWindow : Window
         this.syncService = syncService;
 
         InitializeComponent();
+        Icon = RobinAppIcon.Create();
 
         ApplyLocalization();
         ApplyPalette();
@@ -154,36 +154,54 @@ public partial class MainWindow : Window
         urlInput.Watermark = UiText.Get("FeedUrlWatermark");
         addFeedButton.Content = UiText.Get("AddFeed");
         loadingMessage.Text = UiText.Get("LoadingData");
+
         if (articleList.SelectedItem is Article selectedArticle)
+        {
             UpdateArticleDetails(selectedArticle);
+        }
         else
+        {
+
             articleTitle.Text = UiText.Get("ReadingPane");
-        AutomationProperties.SetName(urlInput, UiText.Get("FeedUrlWatermark"));
-        AutomationProperties.SetName(addFeedButton, UiText.Get("AddFeed"));
-        AutomationProperties.SetName(feedMenu, UiText.Get("Feeds"));
-        AutomationProperties.SetName(settingsMenu, UiText.Get("Settings"));
-        AutomationProperties.SetName(aboutMenuItem, UiText.Get("About"));
-        AutomationProperties.SetName(loadingMessage, UiText.Get("LoadingData"));
-        AutomationProperties.SetName(feedsPanel, UiText.Get("FeedList"));
-        AutomationProperties.SetName(articlesPanel, UiText.Get("Articles"));
-        AutomationProperties.SetName(detailScroll, UiText.Get("ReadingPane"));
-        AutomationProperties.SetName(feedTree, UiText.Get("FeedList"));
-        AutomationProperties.SetName(articleList, UiText.Get("ArticleList"));
-        AutomationProperties.SetName(status, UiText.Get("Status"));
-        AutomationProperties.SetLiveSetting(status, AutomationLiveSetting.Polite);
-        AutomationProperties.SetName(feedPaneSplitter, UiText.Get("ResizeFeedPane"));
-        AutomationProperties.SetName(articlesPaneSplitter, UiText.Get("ResizeArticlesPane"));
-        RebuildMenus();
-        var selectedFeedId = selectedFeed?.Id;
-        var currentFeeds = feedTree.ItemsSource;
-        feedTree.ItemsSource = null;
-        feedTree.ItemsSource = currentFeeds;
-        if (selectedFeedId.HasValue && currentFeeds is IEnumerable<Feed> feeds)
-            feedTree.SelectedItem = feeds.FirstOrDefault(feed => feed.Id == selectedFeedId.Value);
-        if (currentStatusKey != null)
-            status.Text = currentStatusArguments.Length == 0
-                ? UiText.Get(currentStatusKey)
-                : UiText.Format(currentStatusKey, currentStatusArguments);
+
+            AutomationProperties.SetName(urlInput, UiText.Get("FeedUrlWatermark"));
+            AutomationProperties.SetName(addFeedButton, UiText.Get("AddFeed"));
+            AutomationProperties.SetName(feedMenu, UiText.Get("Feeds"));
+            AutomationProperties.SetName(settingsMenu, UiText.Get("Settings"));
+            AutomationProperties.SetName(aboutMenuItem, UiText.Get("About"));
+            AutomationProperties.SetName(loadingMessage, UiText.Get("LoadingData"));
+            AutomationProperties.SetName(feedsPanel, UiText.Get("FeedList"));
+            AutomationProperties.SetName(articlesPanel, UiText.Get("Articles"));
+            AutomationProperties.SetName(detailScroll, UiText.Get("ReadingPane"));
+            AutomationProperties.SetName(feedTree, UiText.Get("FeedList"));
+            AutomationProperties.SetName(articleList, UiText.Get("ArticleList"));
+            AutomationProperties.SetName(status, UiText.Get("Status"));
+            AutomationProperties.SetLiveSetting(status, AutomationLiveSetting.Polite);
+            AutomationProperties.SetName(feedPaneSplitter, UiText.Get("ResizeFeedPane"));
+            AutomationProperties.SetName(articlesPaneSplitter, UiText.Get("ResizeArticlesPane"));
+
+            RebuildMenus();
+
+            var selectedFeedId = selectedFeed?.Id;
+            var currentFeeds = feedTree.ItemsSource;
+
+            feedTree.ItemsSource = null;
+            feedTree.ItemsSource = currentFeeds;
+
+            if (selectedFeedId.HasValue && currentFeeds is IEnumerable<Feed> feeds)
+            {
+                feedTree.SelectedItem = feeds.FirstOrDefault(feed => feed.Id == selectedFeedId.Value);
+            }
+
+            if (currentStatusKey != null)
+            {
+                status.Text = currentStatusArguments.Length == 0
+                    ? UiText.Get(currentStatusKey)
+                    : UiText.Format(currentStatusKey, currentStatusArguments);
+
+            }
+
+        }
     }
 
     private void ApplyPalette()
@@ -204,7 +222,7 @@ public partial class MainWindow : Window
         articleContent.Foreground = Brush(dark ? "#E4E8EE" : "#292929");
         status.Foreground = Brush(dark ? "#C2CAD4" : "#505B68");
         loadingSplash.Background = Brush(dark ? "#12161C" : "#F3F5F8");
-        splashBrand.Foreground = Brush(dark ? "#F4F6F9" : "#17202A");
+        splashTitle.Foreground = Brush(dark ? "#F4F6F9" : "#17202A");
         loadingMessage.Foreground = Brush(dark ? "#C2CAD4" : "#536170");
         feedPaneSplitter.Background = Brush(dark ? "#505B68" : "#B9C2CD");
         articlesPaneSplitter.Background = Brush(dark ? "#505B68" : "#B9C2CD");
