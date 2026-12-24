@@ -39,6 +39,22 @@ Robin saves theme and language preferences to
 `%APPDATA%/Robin/settings.json` on Windows, or the equivalent application-data
 directory on other platforms.
 
+## Windows installer
+
+Install [Inno Setup 6](https://jrsoftware.org/isinfo.php), then build and compile
+the per-user, self-contained Windows x64 installer from the repository root:
+
+```powershell
+dotnet publish robin.csproj -c Release -r win-x64 --self-contained true -o publish\win-x64
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=1.0.0 installer\Robin.iss
+```
+
+The installer is written to `installer\Output`. It creates Start Menu shortcuts
+and offers an optional desktop shortcut. Robin is installed under the current
+user's local application data, so it does not require administrator privileges
+or a separately installed .NET runtime. The application database is created in
+the install folder and is retained by the uninstaller.
+
 ## Tests
 
 Run the unit tests from the repository root:
