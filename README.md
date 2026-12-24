@@ -41,12 +41,13 @@ directory on other platforms.
 
 ## Windows installer
 
-Install [Inno Setup 6](https://jrsoftware.org/isinfo.php), then build and compile
-the per-user, self-contained Windows x64 installer from the repository root:
+Install [Inno Setup](https://jrsoftware.org/isinfo.php), then build and compile
+the per-user, self-contained Windows x64 installer from the repository root.
+If `ISCC.exe` is not on `PATH`, use its full installation path:
 
 ```powershell
 dotnet publish robin.csproj -c Release -r win-x64 --self-contained true -o publish\win-x64
-& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=1.0.0 installer\Robin.iss
+ISCC.exe /DAppVersion=1.0.0 installer\Robin.iss
 ```
 
 The installer is written to `installer\Output`. It creates Start Menu shortcuts
