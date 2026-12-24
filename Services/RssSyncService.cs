@@ -1,7 +1,5 @@
 using System.Net;
 using System.Net.Http.Headers;
-using System.ServiceModel.Syndication;
-using System.Xml;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -99,17 +97,8 @@ public class RssSyncService : IRssSyncService
             // 3. Procesamiento del Stream XML
             await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
 
-            using var xmlReader = XmlReader.Create(stream, new XmlReaderSettings
-            {
-                Async = true,
-                DtdProcessing = DtdProcessing.Ignore
-            });
-
-            var document = await System.Xml.Linq.XDocument.LoadAsync(
-                xmlReader,
-                System.Xml.Linq.LoadOptions.PreserveWhitespace,
-                cancellationToken);
-            var removedDateCount = RssSyncServiceHelper.RemoveInvalidDateElements(document);
+            var (syndicationFeed, removedDateCount) =
+                await RssSyncServiceHelper.ParseFeedAsync(stream, cancellationToken);
             if (removedDateCount > 0)
             {
                 _logger.LogWarning(
@@ -117,9 +106,6 @@ public class RssSyncService : IRssSyncService
                     removedDateCount,
                     feed.Url);
             }
-
-            using var feedReader = document.CreateReader();
-            var syndicationFeed = SyndicationFeed.Load(feedReader);
 
             if (!string.IsNullOrWhiteSpace(syndicationFeed.Title?.Text))
                 feed.Title = syndicationFeed.Title.Text;
